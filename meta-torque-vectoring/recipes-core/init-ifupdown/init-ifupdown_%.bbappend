@@ -1,3 +1,4 @@
+# set up a static IP address
 do_install:append:raspberrypi-cm5-io-board() {
     sed -i '/^iface eth0 inet dhcp$/c\
 iface eth0 inet static\
