@@ -1,0 +1,1 @@
+Build the CM5 controller image with bitbake torque-vectoring-image.

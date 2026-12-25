@@ -1,0 +1,3 @@
+MACHINE = "raspberrypi-cm5-io-board"
+DISTRO = "poky"
+CMDLINE_ROOT_PARTITION = "/dev/sda2"
