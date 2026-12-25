@@ -19,3 +19,9 @@ IMAGE_INSTALL:append:raspberrypi-cm5-io-board = " \
     kernel-module-mcp251xfd \
     kernel-module-spi-dw-mmio \
 "
+
+# copy the CAN overlay to the boot partition
+do_image_wic[depends] += "can-overlay:do_deploy"
+IMAGE_BOOT_FILES:append:raspberrypi-cm5-io-board = " \
+    devicetree/can.dtbo;overlays/torque-vectoring-can.dtbo \
+"
