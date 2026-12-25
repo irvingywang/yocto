@@ -11,5 +11,5 @@ if [[ ! -f layers/openembedded-core/oe-init-build-env || ! -x layers/bitbake/bin
 fi
 
 mkdir -p build || return 1
-TEMPLATECONF="$PWD/meta-torque-vectoring/conf/templates/controller" \
+TEMPLATECONF="$PWD/meta-torque-vectoring/conf/templates/default" \
     source "$PWD/layers/openembedded-core/oe-init-build-env" build

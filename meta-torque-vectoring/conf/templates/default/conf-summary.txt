@@ -1,0 +1,1 @@
+Build the CM5 OS image with bitbake torque-vectoring-image.
