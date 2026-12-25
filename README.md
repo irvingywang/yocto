@@ -7,7 +7,7 @@ git submodule update --init --recursive
 ```
 3. Build the image
 ```bash
-source ./setup-build
+source ./setup-build.sh
 bitbake torque-vectoring-image
 ```
 
