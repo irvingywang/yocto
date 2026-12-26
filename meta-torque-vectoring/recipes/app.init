@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 
 app=@ROOT_HOME@/app
-pidfile=/run/torque-vectoring.pid
-logfile=/run/torque-vectoring.log
+pidfile=/run/app.pid
+logfile=/run/app.log
 
 app_is_running() {
     [ -r "$pidfile" ] || return 1
@@ -16,7 +16,7 @@ app_is_running() {
 
 start_app() {
     if [ ! -x "$app" ]; then
-        echo "No executable deployed at $app"
+        echo "No app found at $app"
         return 0
     fi
     app_is_running && return 0
@@ -60,9 +60,12 @@ case "${1:-}" in
     stop)   stop_app ;;
     status)
         if app_is_running; then
-            echo "torque-vectoring is running (PID $pid)"
+            echo "app is running (PID $pid)"
+        elif [ ! -x "$app" ]; then
+            echo "No app found at $app"
+            exit 3
         else
-            echo "torque-vectoring is stopped"
+            echo "app is stopped"
             exit 3
         fi
         ;;
