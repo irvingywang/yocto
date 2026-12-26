@@ -8,10 +8,11 @@ FILESEXTRAPATHS:prepend := "${THISDIR}:"
 SRC_URI = "file://app.init"
 S = "${UNPACKDIR}"
 
-INITSCRIPT_NAME = "torque-vectoring"
+INITSCRIPT_NAME = "app"
 INITSCRIPT_PARAMS = "start 90 2 3 4 5 . stop 10 0 1 6 ."
 
 do_install() {
-    install -Dm 0755 "${S}/app.init" \
+    sed "s|@ROOT_HOME@|${ROOT_HOME}|g" "${S}/app.init" > "${T}/app.init"
+    install -Dm 0755 "${T}/app.init" \
         "${D}${sysconfdir}/init.d/${INITSCRIPT_NAME}"
 }
