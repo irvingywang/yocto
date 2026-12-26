@@ -12,6 +12,9 @@ IMAGE_FEATURES += " \
     allow-empty-password \
 "
 
+# start the deployed app on boot
+IMAGE_INSTALL:append = " app-service"
+
 # SocketCAN with MCP2518FD driver
 IMAGE_INSTALL:append:raspberrypi-cm5-io-board = " \
     iproute2-ip \
